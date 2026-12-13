@@ -1,2 +1,6 @@
 *.sh text eol=lf
 *.cmd text eol=crlf
+
+# Preserve bytes covered by the published asset checksums.
+/frontend/public/samples/salamander/* -text
+/backend/studio/editions/*.mid -text
