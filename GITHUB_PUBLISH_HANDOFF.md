@@ -18,15 +18,15 @@ Các lần cập nhật sau, đồng bộ thay đổi đã duyệt vào checkout
 
 ## Kiểm chứng sau phát hành
 
-Ngày 13/12/2026, giờ Việt Nam. GitHub xác nhận owner \`tote278\`, visibility \`PRIVATE\` và branch mặc định \`main\`.
+Ngày 13/12/2026, giờ Việt Nam. GitHub xác nhận owner `tote278`, visibility `PRIVATE` và branch mặc định `main`.
 
 | Hạng mục | Kết quả |
 | --- | --- |
-| Source đã clone và kiểm thử | **PASS** tại commit \`a0471a730ed3659b8434f43de0b2a89e1d22e714\`, với 527 file và pack Git của clone khoảng 8.45 MiB. Blob lớn nhất là WAV fixture 2.628.404 byte. |
-| Build từ GitHub | **PASS**. \`npm ci\`, build, ESLint, Ruff, TypeScript và mypy đạt. Có 153 test Vitest đạt, 44 test Python đạt và một test skip trên Windows, cùng 39 test Edge đạt. |
-| Hồi quy checkout Windows | **PASS** sau khi thêm \`.gitattributes\` giữ nguyên byte dữ liệu theo checksum. Bản clone đầu tái hiện Git chuyển xuống dòng của README Salamander. Bản clone mới khớp hash và chạy lại test. |
+| Source đã clone và kiểm thử | **PASS** tại commit `a0471a730ed3659b8434f43de0b2a89e1d22e714`, với 527 file và pack Git của clone khoảng 8.45 MiB. Blob lớn nhất là WAV fixture 2.628.404 byte. |
+| Build từ GitHub | **PASS**. `npm ci`, build, ESLint, Ruff, TypeScript và mypy đạt. Có 153 test Vitest đạt, 44 test Python đạt và một test skip trên Windows, cùng 39 test Edge đạt. |
+| Hồi quy checkout Windows | **PASS** sau khi thêm `.gitattributes` giữ nguyên byte dữ liệu theo checksum. Bản clone đầu tái hiện Git chuyển xuống dòng của README Salamander. Bản clone mới khớp hash và chạy lại test. |
 | README và nội dung | **PASS**. GitHub Markdown API render README với 2 khối Mermaid. Parser Mermaid kiểm cả hai sơ đồ. 28 liên kết tương đối và 7 hình README có file tương ứng. |
-| Git history và dữ liệu nhạy cảm | **PASS** trong phạm vi quét. Lịch sử bản xuất và clone chỉ có cảnh báo fixture WebSocket đã xác minh. Không thấy database, khóa riêng hay file \`.env\` thật trong index. |
+| Git history và dữ liệu nhạy cảm | **PASS** trong phạm vi quét. Lịch sử bản xuất và clone chỉ có cảnh báo fixture WebSocket đã xác minh. Không thấy database, khóa riêng hay file `.env` thật trong index. |
 | Home Lab runtime | WSL không chạy ở thời điểm kiểm trước và sau. Đợt phát hành không khởi động hoặc dừng WSL, Docker, Portainer, Kuma, Studio hay Cloudflare. Health runtime hiện hành **UNKNOWN**. |
 | Cài Home Lab trên máy mới | **UNKNOWN**. Nghiệm thu clone Windows bao gồm source ứng dụng và test trình duyệt. Chưa lặp lại cấp chứng chỉ và cài các systemd unit trên host khác. |
 
@@ -34,7 +34,7 @@ Ngày 13/12/2026, giờ Việt Nam. GitHub xác nhận owner \`tote278\`, visibi
 
 - [Windows Standalone 1.0.0](https://github.com/tote278/AI-Piano-Studio/releases/tag/windows-standalone-1.0.0) có ZIP gốc 95.519.406 byte và checksum SHA-256.
 - [Linux Server Preview 3](https://github.com/tote278/AI-Piano-Studio/releases/tag/linux-server-preview.3) có ZIP gốc 3.626.178 byte và checksum SHA-256. Release được đánh dấu pre-release.
-- Cả bốn asset trên GitHub đã kiểm digest với file local. Hai tag phát hành trỏ tới \`ddf16aff58fa4555fae759b4db47a19610d9a0cd\`, snapshot xuất ban đầu. ZIP hiện hành là các artifact lịch sử đã nghiệm thu của từng phase.
+- Cả bốn asset trên GitHub đã kiểm digest với file local. Hai tag phát hành trỏ tới `ddf16aff58fa4555fae759b4db47a19610d9a0cd`, snapshot xuất ban đầu. ZIP hiện hành là các artifact lịch sử đã nghiệm thu của từng phase.
 - Control Center đã upload source, icon, lockfile và script build. Bộ EXE hiện có phụ thuộc checkout và runtime PySide6 đi kèm. Chưa có đầy đủ hồ sơ điều khoản phân phối kèm thư mục đóng gói, nên release binary này **PENDING**. Artifact đã nghiệm thu vẫn ở máy chủ.
 
-Commit ghi biên bản này nằm sau commit source kiểm thử. Dùng \`git rev-parse HEAD\` để lấy SHA mới nhất tại checkout đã clone.
+Commit ghi biên bản này nằm sau commit source kiểm thử. Dùng `git rev-parse HEAD` để lấy SHA mới nhất tại checkout đã clone.
