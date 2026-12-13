@@ -1,0 +1,39 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		protocols h1
+		timeouts {
+			read_header 10s
+			read_body 5m
+			idle 60s
+		}
+	}
+}
+http://:9456 {
+	bind 127.0.0.1
+	@wrongHost not header Host {$PIANO_MGMT_AUTHORITY}
+	@wrongOrigin {
+		header Origin *
+		not header Origin https://{$PIANO_MGMT_AUTHORITY}
+	}
+	route {
+		respond @wrongHost 421
+		respond @wrongOrigin 403
+		reverse_proxy https://127.0.0.1:9446 {
+			header_up Host {$PIANO_MGMT_AUTHORITY}
+			header_up X-Forwarded-Host {$PIANO_MGMT_AUTHORITY}
+			header_up X-Forwarded-Proto https
+			header_up -Forwarded
+			header_up -X-Forwarded-For
+			header_up -X-Real-IP
+			header_up -Tailscale-*
+			transport http {
+				tls_trust_pool file {$PIANO_MGMT_CA}
+				tls_server_name localhost
+				dial_timeout 5s
+			}
+		}
+	}
+}

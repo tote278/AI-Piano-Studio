@@ -1,0 +1,26 @@
+{
+	import global.caddy
+}
+import common.caddy
+http://:8080 {
+	bind 0.0.0.0 unix//run/piano-edge/origin.sock|0200
+	@enabled {
+		header X-Forwarded-Proto https
+		file {
+			root /run/piano-control
+			try_files /enabled
+		}
+	}
+	handle @enabled {
+		import dev_routes
+	}
+	handle {
+		header Cache-Control "no-store"
+		header X-Piano-Maintenance "phase15c3"
+		respond "Demo maintenance" 503
+	}
+}
+http://:8081 {
+	bind unix//run/piano-probe/origin.sock|0200
+	import dev_routes
+}

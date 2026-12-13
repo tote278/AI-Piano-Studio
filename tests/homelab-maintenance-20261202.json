@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "baseline": "5113a64",
+  "checkpoint": "homelab-1.0-maintenance-20261202",
+  "tlsBefore": {
+    "portainer": {
+      "port": 9446,
+      "expectedSAN": "localhost",
+      "live": "notBefore=Dec  1 09:20:35 2026 GMT\nnotAfter=Dec 15 09:20:35 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=0CFDAF73D7E394B24A86BFCDFAB8B980061BC8FA\nsha256 Fingerprint=80:3F:C7:5A:6E:DD:1B:F5:85:AE:47:F3:C0:B1:18:D9:EB:72:7C:51:71:E3:2D:91:77:12:17:1A:2B:F4:05:12\nX509v3 Subject Alternative Name: \n    DNS:localhost",
+      "ca": "notBefore=Dec  1 09:20:35 2026 GMT\nnotAfter=Dec 31 09:20:35 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=201FB42C0352E894B8844DDC6F83CD8C100395B9\nsha256 Fingerprint=12:9C:35:05:8F:37:01:55:EB:4F:EE:99:E2:8D:49:8A:27:10:0F:AA:C8:E3:7B:A8:EB:D2:0C:FB:1F:F3:E0:5A"
+    },
+    "piano": {
+      "port": 9448,
+      "expectedSAN": "localhost",
+      "live": "notBefore=Dec  1 09:20:35 2026 GMT\nnotAfter=Dec 15 09:20:35 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=363099D3CB7D25B0F6DE5C58221B8C289FD8D668\nsha256 Fingerprint=A1:31:AD:6A:D9:92:8C:6B:39:74:EC:1D:B8:74:6A:3F:27:A3:37:BD:FE:C9:94:FA:F7:88:6A:87:2B:37:F7:DF\nX509v3 Subject Alternative Name: \n    DNS:localhost",
+      "ca": "notBefore=Dec  1 09:20:35 2026 GMT\nnotAfter=Dec 31 09:20:35 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=5B65D213B26F99ED4DD71945DBEDB56C392B1F37\nsha256 Fingerprint=28:53:FA:EA:08:06:7C:2B:BA:97:E8:BD:2A:78:28:3E:28:20:C2:75:7A:C5:79:2E:11:0F:32:7B:BA:D7:45:11"
+    },
+    "staging": {
+      "port": 9443,
+      "expectedSAN": "localhost",
+      "live": "notBefore=Dec  1 04:10:41 2026 GMT\nnotAfter=Dec 15 04:10:41 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=67BA46C53E7125E05ACE2A6637C8363B84D48D62\nsha256 Fingerprint=13:F7:86:DB:BD:90:0F:30:43:7B:55:A6:48:A2:10:75:87:93:54:9A:5A:B0:E0:B1:F4:34:D4:C9:D6:3C:82:D9\nX509v3 Subject Alternative Name: \n    DNS:localhost",
+      "ca": "notBefore=Dec  1 04:10:41 2026 GMT\nnotAfter=Dec 31 04:10:41 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=5D6BED9819B0ABA2F3C12236F85762D036336BAE\nsha256 Fingerprint=76:6C:67:D8:07:C0:C2:DD:04:06:C8:7D:75:34:AA:3A:01:E3:C7:4B:A6:99:54:0A:B3:FD:FC:55:35:36:79:29"
+    },
+    "preview": {
+      "port": 9445,
+      "expectedSAN": "192.0.2.249",
+      "live": "notBefore=Dec  1 04:38:59 2026 GMT\nnotAfter=Dec 15 04:38:59 2026 GMT\nissuer=CN = AI Piano Studio Private Pilot CA\nserial=09DE914A4D48CEA463C54E32ACFCCA212FFD1152\nsha256 Fingerprint=C3:69:BD:CB:5F:AF:D2:BE:3E:A9:BB:FE:C5:85:D8:F1:9C:BB:5E:9E:9C:36:F4:84:F0:B1:68:8E:4F:87:3C:23\nX509v3 Subject Alternative Name: \n    IP Address:192.0.2.249",
+      "ca": "notBefore=Dec  1 04:38:59 2026 GMT\nnotAfter=Dec 31 04:38:59 2026 GMT\nissuer=CN = AI Piano Studio Private Pilot CA\nserial=7BFE39EE2D0A22042E074926001BACED03388F2C\nsha256 Fingerprint=7C:19:A8:D7:20:D7:92:43:36:DD:23:DA:BE:12:0C:04:8A:DF:3E:50:B7:9A:0E:1D:CD:35:52:F6:B9:5A:FE:11"
+    }
+  },
+  "tlsAfter": {
+    "portainer": {
+      "port": 9446,
+      "expectedSAN": "localhost",
+      "live": "notBefore=Dec  1 14:28:26 2026 GMT\nnotAfter=Dec 28 14:28:26 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=5EF63FD073286C5D76B63B219532C86AFBA4\nsha256 Fingerprint=DF:C4:BF:9E:C6:11:01:D8:4C:E3:C3:2C:88:33:E4:22:05:85:50:A9:34:A8:D4:B0:6E:23:FB:91:D5:3F:1B:59\nX509v3 Subject Alternative Name: \n    DNS:localhost",
+      "ca": "notBefore=Dec  1 09:20:35 2026 GMT\nnotAfter=Dec 31 09:20:35 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=201FB42C0352E894B8844DDC6F83CD8C100395B9\nsha256 Fingerprint=12:9C:35:05:8F:37:01:55:EB:4F:EE:99:E2:8D:49:8A:27:10:0F:AA:C8:E3:7B:A8:EB:D2:0C:FB:1F:F3:E0:5A"
+    },
+    "piano": {
+      "port": 9448,
+      "expectedSAN": "localhost",
+      "live": "notBefore=Dec  1 14:28:26 2026 GMT\nnotAfter=Dec 28 14:28:26 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=F0A30FE10DE09805621B9386EB18908F426B\nsha256 Fingerprint=4B:52:D2:20:7F:F5:0A:75:FB:18:19:11:34:D2:FE:52:5C:9F:C8:E9:3F:14:DA:4F:A7:64:7B:0F:9E:21:6C:60\nX509v3 Subject Alternative Name: \n    DNS:localhost",
+      "ca": "notBefore=Dec  1 09:20:35 2026 GMT\nnotAfter=Dec 31 09:20:35 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=5B65D213B26F99ED4DD71945DBEDB56C392B1F37\nsha256 Fingerprint=28:53:FA:EA:08:06:7C:2B:BA:97:E8:BD:2A:78:28:3E:28:20:C2:75:7A:C5:79:2E:11:0F:32:7B:BA:D7:45:11"
+    },
+    "staging": {
+      "port": 9443,
+      "expectedSAN": "localhost",
+      "live": "notBefore=Dec  1 14:28:26 2026 GMT\nnotAfter=Dec 28 14:28:26 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=B31DB5A9B1765AB1F0D55F948F4159626DA1\nsha256 Fingerprint=6A:D7:53:31:07:08:C9:1D:44:C8:E6:22:CB:67:D9:38:EC:F4:15:F1:69:52:42:1E:12:27:2F:FC:DA:FD:B0:5A\nX509v3 Subject Alternative Name: \n    DNS:localhost",
+      "ca": "notBefore=Dec  1 04:10:41 2026 GMT\nnotAfter=Dec 31 04:10:41 2026 GMT\nissuer=CN = AI Piano Studio Staging CA\nserial=5D6BED9819B0ABA2F3C12236F85762D036336BAE\nsha256 Fingerprint=76:6C:67:D8:07:C0:C2:DD:04:06:C8:7D:75:34:AA:3A:01:E3:C7:4B:A6:99:54:0A:B3:FD:FC:55:35:36:79:29"
+    },
+    "preview": {
+      "port": 9445,
+      "expectedSAN": "192.0.2.249",
+      "live": "notBefore=Dec  1 14:28:26 2026 GMT\nnotAfter=Dec 28 14:28:26 2026 GMT\nissuer=CN = AI Piano Studio Private Pilot CA\nserial=8275F2C8A3FD710C076A5A390CF3D137A408\nsha256 Fingerprint=49:57:3F:DD:74:71:29:86:F0:BC:87:C4:82:68:AA:9E:6F:66:F4:B3:79:E3:98:6F:5F:BC:9F:9E:90:D1:9A:4F\nX509v3 Subject Alternative Name: \n    IP Address:192.0.2.249",
+      "ca": "notBefore=Dec  1 04:38:59 2026 GMT\nnotAfter=Dec 31 04:38:59 2026 GMT\nissuer=CN = AI Piano Studio Private Pilot CA\nserial=7BFE39EE2D0A22042E074926001BACED03388F2C\nsha256 Fingerprint=7C:19:A8:D7:20:D7:92:43:36:DD:23:DA:BE:12:0C:04:8A:DF:3E:50:B7:9A:0E:1D:CD:35:52:F6:B9:5A:FE:11"
+    }
+  },
+  "windows": {
+    "9446": {
+      "status": 200,
+      "fingerprint": "DFC4BF9EC61101D84CE3C32C8833E422058550A934A8D4B06E23FB91D53F1B59"
+    },
+    "9448": {
+      "status": 200,
+      "fingerprint": "4B52D2207FF50A75FB18191134D2FE525C9FC8E93F14DA4FA7647B0F9E216C60"
+    },
+    "9443": {
+      "status": 200,
+      "fingerprint": "6AD753310708C91D44C8E622CB67D938ECF415F16952421E12272FFCDAFDB05A"
+    },
+    "9445": {
+      "status": 200,
+      "fingerprint": "49573FDD74712986F0BC87C48268AA9E6F66F4B379E3986F5FBC9F9E90D19A4F"
+    },
+    "3001": {
+      "status": 200
+    },
+    "8767": {
+      "status": 200
+    }
+  },
+  "public": "https://piano-demo-placeholder.invalid",
+  "kumaBefore": [
+    [
+      1,
+      "Core / Portainer 9446",
+      1,
+      1,
+      "2026-12-02 01:07:58.212",
+      "HTTPS 200, certificate valid for 13 days"
+    ],
+    [
+      2,
+      "Core / Piano Docker 9448",
+      1,
+      1,
+      "2026-12-02 01:07:58.225",
+      "HTTPS 200, certificate valid for 13 days"
+    ],
+    [
+      3,
+      "Optional / Auth Native 8767",
+      1,
+      1,
+      "2026-12-02 01:07:58.235",
+      "HTTP 200"
+    ],
+    [
+      4,
+      "Optional / HTTPS Staging 9443",
+      1,
+      1,
+      "2026-12-02 01:07:58.246",
+      "HTTPS 200, certificate valid for 13 days"
+    ],
+    [
+      5,
+      "Optional / Private Preview 9445",
+      1,
+      1,
+      "2026-12-02 01:07:58.257",
+      "HTTPS 200, certificate valid for 13 days"
+    ],
+    [
+      6,
+      "Development / Dev local 9460",
+      0,
+      null,
+      null,
+      null
+    ],
+    [
+      7,
+      "Development / Quick Tunnel",
+      1,
+      0,
+      "2026-12-02 01:08:08.621",
+      "OSError"
+    ],
+    [
+      8,
+      "Remote / Tailscale 10446",
+      0,
+      null,
+      null,
+      null
+    ],
+    [
+      9,
+      "Core / Monitoring backup (7 days)",
+      1,
+      0,
+      "2026-12-02 01:07:23.651",
+      "Request failed with status code 503"
+    ],
+    [
+      10,
+      "Core / Private TLS expiry (14 days)",
+      1,
+      0,
+      "2026-12-02 01:08:08.656",
+      "Renew TLS: portainer: 13d, piano: 13d, staging: 13d, preview: 13d"
+    ]
+  ],
+  "kumaAfter": [
+    [
+      1,
+      "Core / Portainer 9446",
+      1,
+      1,
+      "2026-12-02 01:14:39.415",
+      "HTTPS 200, certificate valid for 26 days"
+    ],
+    [
+      2,
+      "Core / Piano Docker 9448",
+      1,
+      1,
+      "2026-12-02 01:14:39.426",
+      "HTTPS 200, certificate valid for 26 days"
+    ],
+    [
+      3,
+      "Optional / Auth Native 8767",
+      1,
+      1,
+      "2026-12-02 01:14:39.436",
+      "HTTP 200"
+    ],
+    [
+      4,
+      "Optional / HTTPS Staging 9443",
+      1,
+      1,
+      "2026-12-02 01:14:39.446",
+      "HTTPS 200, certificate valid for 26 days"
+    ],
+    [
+      5,
+      "Optional / Private Preview 9445",
+      1,
+      1,
+      "2026-12-02 01:14:39.459",
+      "HTTPS 200, certificate valid for 26 days"
+    ],
+    [
+      6,
+      "Development / Dev local 9460",
+      0,
+      null,
+      null,
+      null
+    ],
+    [
+      7,
+      "Development / Quick Tunnel",
+      1,
+      1,
+      "2026-12-02 01:14:39.993",
+      "HTTPS verified: piano-demo-placeholder.invalid"
+    ],
+    [
+      8,
+      "Remote / Tailscale 10446",
+      0,
+      null,
+      null,
+      null
+    ],
+    [
+      9,
+      "Core / Monitoring backup (7 days)",
+      1,
+      1,
+      "2026-12-02 01:14:23.655",
+      "200 - Verified backups within 7 days: Kuma, Piano Docker, Dev"
+    ],
+    [
+      10,
+      "Core / Private TLS expiry (14 days)",
+      1,
+      1,
+      "2026-12-02 01:14:40.031",
+      "TLS validity exceeds 14 days"
+    ]
+  ],
+  "backupMonitorLast3": [
+    [
+      "2026-12-02 01:14:23.655",
+      1,
+      "200 - Verified backups within 7 days: Kuma, Piano Docker, Dev"
+    ],
+    [
+      "2026-12-02 01:13:23.655",
+      1,
+      "200 - Verified backups within 7 days: Kuma, Piano Docker, Dev"
+    ],
+    [
+      "2026-12-02 01:12:23.654",
+      1,
+      "200 - Verified backups within 7 days: Kuma, Piano Docker, Dev"
+    ]
+  ],
+  "backups": {
+    "piano": {
+      "archive": "/var/lib/piano-home-backups/piano/home-lab-piano-20261202T010901322020389Z.zip.gpg",
+      "sha256": "4ef3a2c04afb45734641be65c3a45922668553086b2dc083e374d9ecbd6e3209",
+      "volume": "piano-backup-qa-home-lab-piano-20261202T010901322020389Z",
+      "receipt": "/var/lib/piano-home-backups/piano/home-lab-piano-20261202T010901322020389Z.verified",
+      "restored": {
+        "ownerDBs": 0,
+        "users": 0,
+        "sessions": 0,
+        "jobs": {},
+        "tables": {
+          "users": 0,
+          "audit": 0
+        },
+        "files": 0,
+        "freeMiB": 940748
+      },
+      "source": {
+        "ownerDBs": 0,
+        "users": 0,
+        "sessions": 0,
+        "jobs": {},
+        "tables": {
+          "users": 0,
+          "audit": 0
+        },
+        "files": 0,
+        "freeMiB": 940748
+      },
+      "isolatedRestore": true,
+      "encryption": "GPG AES256",
+      "verifiedByteComparison": true
+    },
+    "dev": {
+      "archive": "/var/lib/piano-home-backups/dev/home-lab-dev-20261202T011201858194720Z.zip.gpg",
+      "sha256": "9f89a95a32b299608a0a4af92b3e927fbb5e7100643337596f2ed59ba70a8a37",
+      "volume": "piano-backup-qa-home-lab-dev-20261202T011201858194720Z",
+      "receipt": "/var/lib/piano-home-backups/dev/home-lab-dev-20261202T011201858194720Z.verified",
+      "restored": {
+        "ownerDBs": 2,
+        "users": 2,
+        "sessions": 0,
+        "jobs": {
+          "completed": 2
+        },
+        "tables": {
+          "users": 2,
+          "audit": 10,
+          "preferences": 0,
+          "practice_sessions": 0,
+          "library_songs": 7,
+          "song_sources": 4,
+          "managed_media": 7,
+          "catalog_cache": 0,
+          "ai_jobs": 2
+        },
+        "files": 13,
+        "fileTypes": {
+          ".media": 7,
+          ".json": 4,
+          ".mid": 2
+        },
+        "excludedRuntimeLocks": {},
+        "freeMiB": 940743
+      },
+      "source": {
+        "ownerDBs": 2,
+        "users": 2,
+        "sessions": 0,
+        "jobs": {
+          "completed": 2
+        },
+        "tables": {
+          "users": 2,
+          "audit": 10,
+          "preferences": 0,
+          "practice_sessions": 0,
+          "library_songs": 7,
+          "song_sources": 4,
+          "managed_media": 7,
+          "catalog_cache": 0,
+          "ai_jobs": 2
+        },
+        "files": 13,
+        "fileTypes": {
+          ".media": 7,
+          ".json": 4,
+          ".mid": 2
+        },
+        "excludedRuntimeLocks": {
+          "inference.lock": 1,
+          ".worker-live.lock": 1
+        },
+        "freeMiB": 940743
+      },
+      "isolatedRestore": true,
+      "encryption": "GPG AES256",
+      "verifiedByteComparison": true
+    }
+  },
+  "pianoGuestBrowserRMS": 0.008455475365626072,
+  "perServiceHeartbeats": [
+    "fresh (1, 'Core / Portainer 9446', 1, 1, '2026-12-02 01:08:58.679')",
+    "fresh (2, 'Core / Piano Docker 9448', 1, 1, '2026-12-02 01:09:58.783')",
+    "fresh (4, 'Optional / HTTPS Staging 9443', 1, 1, '2026-12-02 01:10:58.877')",
+    "fresh (5, 'Optional / Private Preview 9445', 1, 1, '2026-12-02 01:11:58.962')"
+  ],
+  "artifacts": {
+    "AI-Piano-Studio-1.0.0-Windows.zip": "65ca8f6e9682c85c1b8118572879b330029f1286717d6027189ba8201d829066",
+    "AI-Piano-Studio-1.1.0-server-preview.3-linux-amd64.zip": "2aa356d793b8c3971c614dce8c5f9f52855d8f7eb01969f15419a9ca2f7568fd"
+  }
+}

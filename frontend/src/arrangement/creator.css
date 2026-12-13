@@ -1,0 +1,8 @@
+.creator{max-width:960px;margin:0 auto;padding:clamp(16px,4vw,44px);color:inherit}
+.creator header p,.creator label{color:#b6c3d0}
+.creator form{display:grid;gap:1rem;background:#18212c;border:1px solid #344052;border-radius:14px;padding:clamp(14px,3vw,26px)}
+.creator label{display:grid;gap:.4rem;font-size:.9rem}
+.creator-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.85rem}
+.creator select,.creator input,.creator textarea{width:100%;min-width:0;color:#ecf2f8;background:#10171f;border:1px solid #475363;border-radius:6px;padding:.6rem}
+.creator button,.lib-actions a{cursor:pointer}
+.creator .lib-card{margin-top:1rem}

@@ -1,0 +1,113 @@
+name: piano-studio-dev
+
+x-restrictions: &restrictions
+  platform: linux/amd64
+  user: "10001:10001"
+  read_only: true
+  restart: "no"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: {max-size: "2m", max-file: "2"}
+
+x-caddy: &caddy
+  <<: *restrictions
+  image: ai-piano-caddy:homelab-15c1
+  init: true
+  entrypoint: ["/bin/sh", "/etc/piano/caddy.sh"]
+  environment:
+    PIANO_TLS_ORIGIN: ${DEV_ORIGIN:?use the dev wrapper}
+    PIANO_TUNNEL_PATHS: ${DEV_PATHS:?use the dev wrapper}
+  mem_limit: 128m
+  cpus: "0.5"
+  pids_limit: 64
+  tmpfs:
+    - /config:uid=10001,gid=10001,mode=0700
+    - /data:uid=10001,gid=10001,mode=0700
+
+services:
+  studio-dev:
+    <<: *restrictions
+    image: ai-piano-studio:homelab-15c3-dev
+    build:
+      context: ../../..
+    init: true
+    network_mode: none
+    environment:
+      PIANO_PROFILE: server-auth-tunnel
+      PIANO_TLS_ORIGIN: ${DEV_ORIGIN:?use the dev wrapper}
+      PIANO_TLS_BUNDLE: /run/piano-tls
+      PIANO_AUTH_REGISTER: ${DEV_REGISTRATION:-0}
+      PIANO_AUTH_QUEUE: "8"
+      PIANO_AUTH_USER_WAITING: "2"
+      PIANO_AUTH_LOGIN_PER_MIN: "24"
+      PIANO_AUTH_UPLOAD_PER_MIN: "10"
+      PIANO_AUTH_AI_PER_MIN: "10"
+      PIANO_ACCOUNT_QUOTA_MIB: "256"
+      PIANO_MAX_ACCOUNTS: "12"
+      PIANO_SESSION_SECONDS: "14400"
+      PIANO_WORKER_CPU_SECONDS: "180"
+      PIANO_WORKER_AS_MIB: "2048"
+    volumes:
+      - studio_dev_data:/var/lib/piano-studio
+      - studio_ipc:/var/lib/piano-studio/.proxy
+      - ${DEV_STATE:?use the dev wrapper}/tls/proxy.token:/run/piano-tls/proxy.token:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 1536m
+    cpus: "2.0"
+    pids_limit: 128
+    stop_grace_period: 45s
+
+  caddy-local:
+    <<: *caddy
+    profiles: [local]
+    command: ["Caddyfile.local"]
+    networks: [local]
+    ports: ["127.0.0.1:9460:8443"]
+    volumes:
+      - ./proxy:/etc/piano:ro
+      - studio_ipc:/run/studio:ro
+      - ${DEV_STATE}/tls:/run/piano-tls:ro
+
+  caddy-dev:
+    <<: *caddy
+    profiles: [edge]
+    networks: [ingress]
+    command: ["${DEV_CADDY_CONFIG:-Caddyfile.maintenance}"]
+    volumes:
+      - ./proxy:/etc/piano:ro
+      - studio_ipc:/run/studio:ro
+      - ${DEV_STATE}/tls/proxy.token:/run/piano-tls/proxy.token:ro
+      - ${DEV_STATE}/edge:/run/piano-edge
+      - ${DEV_STATE}/probe:/run/piano-probe
+      - ${DEV_STATE}/control:/run/piano-control:ro
+
+  cloudflared:
+    <<: *restrictions
+    profiles: [edge]
+    image: cloudflare/cloudflared:2026.11.2@sha256:a402a90577df31aa392dbce73d056ece0fe9083642eeefff28a5a94656e9e4a2
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "--url", "http://caddy-dev:8080"]
+    networks:
+      edge:
+        gw_priority: 1
+      ingress: {}
+    mem_limit: 128m
+    cpus: "0.5"
+    pids_limit: 64
+
+networks:
+  local:
+    driver: bridge
+  edge:
+    driver: bridge
+  ingress:
+    driver: bridge
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+
+volumes:
+  studio_dev_data:
+  studio_ipc:

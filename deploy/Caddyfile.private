@@ -1,0 +1,45 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	default_sni {$PIANO_PRIVATE_HOST}
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 10s
+			read_body 3m
+			write 5m
+			idle 45s
+		}
+	}
+}
+https://{$PIANO_PRIVATE_HOST}:{$PIANO_CADDY_PORT} {
+	bind {$PIANO_CADDY_BIND}
+	tls {$PIANO_TLS_CERT} {$PIANO_TLS_CERT_KEY}
+	@wrong_sni expression `{http.request.tls.server_name} != "{$PIANO_PRIVATE_HOST}" && ({http.request.tls.server_name} != "" || "{$PIANO_PRIVATE_SAN_KIND}" != "IP")`
+	route {
+		respond @wrong_sni 421
+		request_body {
+			max_size 134217728
+		}
+		header /api/* >Cache-Control "no-store"
+		reverse_proxy unix/{$PIANO_TLS_SOCKET} {
+			header_up -Forwarded
+			header_up -X-Forwarded-Host
+			header_up -X-Forwarded-Proto
+			header_up -X-Forwarded-For
+			header_up -X-Real-Ip
+			header_up X-Piano-Proxy-Key {$PIANO_TLS_PROXY_KEY}
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 5m
+			}
+		}
+	}
+}
+
+# Reject unknown HTTP authorities before any request reaches the backend.
+https://:{$PIANO_CADDY_PORT} {
+	bind {$PIANO_CADDY_BIND}
+	respond 421
+}

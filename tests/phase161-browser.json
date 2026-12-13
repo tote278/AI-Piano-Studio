@@ -1,0 +1,18 @@
+{
+  "url": "https://piano-demo-placeholder.invalid",
+  "browser": "Microsoft Edge",
+  "steps": [
+    "external link to HTML 1",
+    "authenticated UI 1",
+    "external link to HTML 2",
+    "authenticated UI 2",
+    "Creator, variation, private save and MIDI export",
+    "MIDI editor",
+    "empty search with collection and difficulty filters",
+    "licensed collection search, MIDI download, direct Wait practice",
+    "Mutopia edition saved to owner",
+    "guided wait practice with shared transport",
+    "MP3 import, Basic Pitch queue, MIDI download and edit",
+    "second owner sees only their own library"
+  ]
+}

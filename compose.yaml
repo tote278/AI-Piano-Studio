@@ -1,0 +1,33 @@
+name: piano-studio-server-local
+services:
+  studio:
+    build: .
+    image: ai-piano-studio:1.1.0-server-preview.3
+    platform: linux/amd64
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    environment:
+      PIANO_LOG_LEVEL: ${PIANO_LOG_LEVEL:-info}
+      PIANO_WORKER_CPU_SECONDS: ${PIANO_WORKER_CPU_SECONDS:-180}
+      PIANO_WORKER_AS_MIB: ${PIANO_WORKER_AS_MIB:-2048}
+    ports:
+      - "127.0.0.1:${PIANO_HOST_PORT:-8766}:8765"
+    volumes:
+      - studio_data:/var/lib/piano-studio
+    restart: unless-stopped
+    stop_grace_period: 45s
+    cpus: "${PIANO_CONTAINER_CPUS:-2.0}"
+    mem_limit: "${PIANO_CONTAINER_MEMORY:-1536m}"
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  studio_data:
+    name: ${PIANO_DOCKER_VOLUME:-piano-studio-server-data}

@@ -1,0 +1,8 @@
+# Phase 09C · Protocol đã khóa
+Ngày 30/11/2026. A là Basic Pitch gốc, B là Piano Clean khóa ở Phase 09B, C là Note_pedal chính thức 0.0.6, FP32 CPU với trọng số Zenodo 4034264 và decoder mặc định (0,3/0,3/0,1/0,2). Một luồng CPU hoặc tối đa hai thread intra-op. D chỉ được xem xét trên development nếu chứng minh cần thiết, trước khi mở holdout. Không tuning sau khi xem holdout.
+
+Chấm cùng evaluator Phase 09B, matching một-một cùng pitch, onset ≤50 ms, offset ≤max(50 ms, 0,2 × duration). Điểm chính dùng nhả phím. Điểm sounding dùng sustain thật cho nhãn và CC64 suy ra cho kết quả. Velocity MAE theo MIDI 1–127 trên cặp khớp. Pedal down và up ghép một-một độc lập ở 50 ms. Nhóm octave/lặp cần recall ≥0,90 và giảm tối đa 0,05 so với A. Gate WAV chuẩn onset ≥0,90, duration MAE ≤222,649 ms, F1 onset+offset tăng trên WAV chuẩn và holdout mới. Holdout micro onset F1 ≥0,90, recall ≥0,95. Kiểm tra lại 39401–39404 của 09B và ca C4 yếu. Macro là trung bình theo đoạn. 
+
+Holdout tổng hợp gồm bốn màn trình diễn Salamander riêng, seed 57111–57114. Ba đoạn 15 s đầu từ ba bản diễn khác thuộc test split chung MAESTRO v2/v3 dùng để đánh giá piano cơ, loại bài đã đo ở 09B. Không gộp chúng vào điểm tổng hợp. Ghi hash trước khi suy luận. Bản thu cơ cung cấp piano có âm sắc khác. 
+
+Worker phải giữ giới hạn commit 1.536 MiB và timeout 900 s, kể cả nạp thư viện, model, khởi động nguội và warm. Nếu hết tài nguyên, ghi lỗi, không nâng trần. Chạy CPU trước GPU. Benchmark mỗi cấu hình khả thi 3 lượt trên các độ dài an toàn 10/30/60/180/300 s. Giữ tiêu chí cũ cho Basic Pitch. Inference offline. Chỉ tích hợp provider và đề nghị phát hành khi có dữ liệu chất lượng hợp lệ, MIDI round-trip và đường chạy ổn định trong giới hạn. Nếu bị chặn sớm, các kết quả chưa đo được ghi UNKNOWN.

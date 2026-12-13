@@ -1,0 +1,18 @@
+# Phase 15C.4 · Monitoring và bàn giao
+
+**Triển khai ngày 01/12/2026.** Uptime Kuma 2.5.13 (Linux amd64) chạy trong project riêng trên loopback Windows/WSL. Image chính thức ghim digest `sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e`. Chỉ mount volume SQLite. Số đo ban đầu 122 MiB trên giới hạn 512 MiB. [Bản phát hành](https://github.com/louislam/uptime-kuma/releases/tag/2.5.13) · [Dự án chính thức](https://github.com/louislam/uptime-kuma) · [Runtime tại máy](tests/phase15c4-runtime.log)
+
+| Đợt kiểm | Kết quả và evidence |
+|---|---|
+| Tài khoản và monitor thật | Setup tương tác local. 1 user, 10 monitor: 8 active, dev local và Tailscale pause. Token host thuộc root, mode 0600. Theo dõi 6 dịch vụ đang hoạt động, backup và thời hạn TLS. [Cấu hình và heartbeat](tests/phase15c4-live.json) |
+| Add/edit, pause/resume, uptime, response time, incident | QA dùng Kuma riêng cùng image, tài khoản QA ngẫu nhiên, một container health riêng. HTTP 200, 503, timeout, stop/restart. Heartbeat Down và Up đều có trong lịch sử sau restart; ping lấy từ phép đo thật. [Kết quả](tests/phase15c4-incident.json) |
+| HTTPS | CA, SAN và hạn được kiểm ở host. Chứng chỉ thử sai CA, sai tên và hết hạn đều bị từ chối. Bốn dịch vụ HTTPS thật trả 200, còn khoảng 13 ngày nên monitor TLS phát cảnh báo. [TLS âm tính](tests/phase15c4-tls.json) · [Health](tests/phase15c4-health.json) |
+| Backup và persistence | Dừng riêng Kuma để sao lưu và khởi động lại. SHA-256 archive đã có monitor `7b5aeca9bfb1b2746a091b9081e888e67d11b1722b64747e01830984ddf39687`. Giải mã ở thư mục độc lập, kiểm SQLite integrity, đối chiếu bản restore và runtime sau restart. [Restore](tests/phase15c4-enrolled-backup.log) · [Đối chiếu](tests/phase15c4-live.json) |
+| Cloudflare và cô lập | Edge namespace không tới được 12 cổng host đã kiểm trên 16 địa chỉ, gồm cổng Kuma mới. Probe public xác minh exact hostname từ receipt và TLS. Kiểm lại admin bị chặn, hai owner độc lập, WAV/MP3, AI, editor, tải và lưu MIDI, logout/revoke. [Edge](tests/phase15c4-edge-boundary.log) · [Chức năng public](tests/phase15c4-public-qa.json) |
+| Quyền và listener | Windows và WSL chỉ publish Kuma trên loopback. Kuma không privileged, không Docker socket, bridge riêng. Không có listener Docker API 2375/2376. Tailscale Running, Serve/Funnel trống. [Windows](tests/phase15c4-windows-boundary.json) · [Docker](tests/phase15c4-boundary.log) |
+| Regression | Windows build/lint/typecheck và 220/220 (145 Vitest, 36 Python, 39 Edge). Linux Native local/auth, AI technical 4/4, system 6/6. Docker HTTPS fixture chạy inference, kiểm tenant và khôi phục v5 sang volume khác. [Windows](tests/phase15c4-windows.log) · [Native](tests/phase15c4-native-auth.json) · [AI](tests/phase15c4-ai-system.log) · [Docker](tests/phase15c4-container-e2e.json) |
+| Bảo toàn | Hai ZIP phát hành và ZIP checkpoint khớp checksum. Tunnel hiện hành và dịch vụ quản trị được giữ online trong quá trình kiểm thử. [Checksum](tests/phase15c4-preservation.json) |
+
+**Các điểm vận hành còn mở.** Ưu tiên lên lịch gia hạn bốn chứng chỉ private rồi kiểm lại chain và SAN trên từng listener. Kênh cảnh báo hiện hành là dashboard trên chính laptop. Cần cửa sổ downtime để backup dữ liệu vận hành Piano Docker và dev. Quản trị qua Tailscale tiếp tục PENDING. Quality gate nghiên cứu 09B vẫn FAIL đã chấp nhận.
+
+Lượt đầu helper Linux kết thúc 127 vì ký tự CR thừa; chạy lại sạch cho exit 0. Khi dựng QA đã sửa trùng tên helper HTTP, trường PID của `docker top` và locator dashboard phụ thuộc ngôn ngữ. Các lượt kiểm cuối dùng fixture riêng và kiểm tra tên monitor/heartbeat thực. [Lệnh hằng ngày](HOMELAB_QUICK_START.md) · [Bàn giao tổng](HOMELAB_MASTER_HANDOFF.md) · [Backup](HOMELAB_BACKUP_RUNBOOK.md)

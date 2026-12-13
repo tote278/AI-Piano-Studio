@@ -1,0 +1,33 @@
+{
+	admin off
+	auto_https off
+	servers {
+		strict_sni_host on
+		timeouts {
+			read_header 10s
+			read_body 3m
+			write 5m
+			idle 45s
+		}
+	}
+}
+https://localhost:{$PIANO_CADDY_PORT} {
+	bind {$PIANO_CADDY_BIND:127.0.0.1}
+	tls {$PIANO_TLS_CERT} {$PIANO_TLS_CERT_KEY}
+	request_body {
+		max_size 134217728
+	}
+	header /api/* >Cache-Control "no-store"
+	reverse_proxy unix/{$PIANO_TLS_SOCKET} {
+		header_up -Forwarded
+		header_up -X-Forwarded-Host
+		header_up -X-Forwarded-Proto
+		header_up -X-Forwarded-For
+		header_up -X-Real-Ip
+		header_up X-Piano-Proxy-Key {$PIANO_TLS_PROXY_KEY}
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 5m
+		}
+	}
+}

@@ -1,0 +1,55 @@
+name: piano-homelab-monitoring
+services:
+  kuma:
+    image: louislam/uptime-kuma:2.5.13@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      UPTIME_KUMA_DB_TYPE: sqlite
+    ports: ["127.0.0.1:3001:3001"]
+    volumes: ["monitoring_data:/app/data"]
+    networks: [monitoring]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+  backup-health:
+    image: ai-piano-studio:homelab-15c1
+    pull_policy: never
+    entrypoint: ["python", "-IB", "/backup_health.py"]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -Ic
+        - |
+          import http.client, json
+          client = http.client.HTTPConnection("127.0.0.1", 8080, timeout=2)
+          client.request("GET", "/backup")
+          response = client.getresponse()
+          assert response.status in (200, 503) and json.loads(response.read(1024))["message"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    user: "10001:10001"
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 32m
+    pids_limit: 32
+    networks: [monitoring]
+    volumes:
+      - ./backup_health.py:/backup_health.py:ro
+      - type: bind
+        source: /var/lib/piano-monitoring/health
+        target: /run/piano-health
+        read_only: true
+        bind: {create_host_path: false}
+volumes:
+  monitoring_data:
+networks:
+  monitoring:

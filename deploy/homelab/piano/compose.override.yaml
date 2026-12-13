@@ -1,0 +1,13 @@
+name: piano-homelab-app
+services:
+  studio:
+    image: ai-piano-studio:homelab-15c1
+  proxy:
+    image: ai-piano-caddy:homelab-15c1
+    build:
+      context: ./deploy/homelab/piano/proxy
+    environment:
+      PIANO_CADDY_BIN: /usr/local/bin/caddy
+volumes:
+  https_data:
+    name: ${PIANO_HOMELAB_DATA_VOLUME:-piano-homelab-app_data}

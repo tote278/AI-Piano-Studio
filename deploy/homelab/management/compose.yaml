@@ -1,0 +1,25 @@
+name: piano-homelab-management
+services:
+  portainer:
+    image: portainer/portainer-ce:2.45.4@sha256:0896b627101b651102f4890968a39f6c245f05bf64f028f4723258cc831e2b3e
+    platform: linux/amd64
+    command: ["--sslcert", "/run/homelab/localhost.pem", "--sslkey", "/run/homelab/localhost.key"]
+    ports:
+      - "127.0.0.1:${PIANO_PORTAINER_PORT:-9446}:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - management_data:/data
+      - ${PIANO_MANAGEMENT_TLS:?set management leaf directory}/localhost.pem:/run/homelab/localhost.pem:ro
+      - ${PIANO_MANAGEMENT_TLS:?set management leaf directory}/localhost.key:/run/homelab/localhost.key:ro
+    restart: unless-stopped
+    stop_grace_period: 15s
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "4m"
+        max-file: "3"
+volumes:
+  management_data:

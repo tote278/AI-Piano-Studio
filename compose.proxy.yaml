@@ -1,0 +1,31 @@
+services:
+  studio:
+    ports: !reset []
+  proxy:
+    image: caddy:2.10.2-alpine@sha256:d8c17a862962def15cde69863a3a463f25a2664942eafd7bdbf050e9c3116b83
+    platform: linux/amd64
+    depends_on:
+      studio:
+        condition: service_healthy
+    user: "10001:10001"
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    tmpfs:
+      - /config:uid=10001,gid=10001,mode=0700
+      - /data:uid=10001,gid=10001,mode=0700
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:${PIANO_HOST_PORT:-8766}:8080"
+    restart: unless-stopped
+    stop_grace_period: 10s
+    cpus: "0.5"
+    mem_limit: 128m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "4m"
+        max-file: "3"

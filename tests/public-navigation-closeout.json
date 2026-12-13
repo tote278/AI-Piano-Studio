@@ -1,0 +1,207 @@
+{
+  "baseline": "36d8962",
+  "public": "https://piano-demo-placeholder.invalid",
+  "regression": {
+    "red": "external links both failed, 403 != 200",
+    "green": "2 navigation tests and 3 auth boundary tests pass"
+  },
+  "isolatedRealBrowsers": {
+    "CocCoc": {
+      "red": {
+        "link": [
+          403
+        ],
+        "direct": [
+          200
+        ]
+      },
+      "green": {
+        "link": [
+          200
+        ],
+        "direct": [
+          200
+        ]
+      }
+    },
+    "Chrome": {
+      "red": {
+        "link": [
+          403
+        ],
+        "direct": [
+          200
+        ]
+      },
+      "green": {
+        "link": [
+          200
+        ],
+        "direct": [
+          200
+        ]
+      }
+    },
+    "Edge": {
+      "red": {
+        "link": [
+          403
+        ],
+        "direct": [
+          200
+        ]
+      },
+      "green": {
+        "link": [
+          200
+        ],
+        "direct": [
+          200
+        ]
+      }
+    }
+  },
+  "liveBrowserNavigations": [
+    {
+      "browser": "CocCoc",
+      "path": "/",
+      "host": "piano-demo-placeholder.invalid",
+      "status": 200,
+      "origin": null,
+      "referer": "http://127.0.0.1:36713/",
+      "sec-fetch-site": "cross-site",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document"
+    },
+    {
+      "browser": "CocCoc",
+      "path": "/?utm_source=chatgpt.com",
+      "host": "piano-demo-placeholder.invalid",
+      "status": 200,
+      "origin": null,
+      "referer": "http://127.0.0.1:36713/",
+      "sec-fetch-site": "cross-site",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document"
+    },
+    {
+      "browser": "Chrome",
+      "path": "/",
+      "host": "piano-demo-placeholder.invalid",
+      "status": 200,
+      "origin": null,
+      "referer": "http://127.0.0.1:36713/",
+      "sec-fetch-site": "cross-site",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document"
+    },
+    {
+      "browser": "Chrome",
+      "path": "/?utm_source=chatgpt.com",
+      "host": "piano-demo-placeholder.invalid",
+      "status": 200,
+      "origin": null,
+      "referer": "http://127.0.0.1:36713/",
+      "sec-fetch-site": "cross-site",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document"
+    },
+    {
+      "browser": "Edge",
+      "path": "/",
+      "host": "piano-demo-placeholder.invalid",
+      "status": 200,
+      "origin": null,
+      "referer": "http://127.0.0.1:36713/",
+      "sec-fetch-site": "cross-site",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document"
+    },
+    {
+      "browser": "Edge",
+      "path": "/?utm_source=chatgpt.com",
+      "host": "piano-demo-placeholder.invalid",
+      "status": 200,
+      "origin": null,
+      "referer": "http://127.0.0.1:36713/",
+      "sec-fetch-site": "cross-site",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document"
+    }
+  ],
+  "liveDirectResults": [
+    [
+      "CocCoc",
+      "",
+      200
+    ],
+    [
+      "CocCoc",
+      "?utm_source=chatgpt.com",
+      200
+    ],
+    [
+      "Chrome",
+      "",
+      200
+    ],
+    [
+      "Chrome",
+      "?utm_source=chatgpt.com",
+      200
+    ],
+    [
+      "Edge",
+      "",
+      200
+    ],
+    [
+      "Edge",
+      "?utm_source=chatgpt.com",
+      200
+    ]
+  ],
+  "iphone": {
+    "device": "physical iPhone, Safari, VNPT 5G",
+    "result": "Owner confirmed keyboard opens through new link and produces audible notes"
+  },
+  "publicWorkflow": {
+    "authenticatedDemoUsers": 2,
+    "audio": {
+      ".wav": {
+        "bytes": 2628404,
+        "uploadMs": 1254,
+        "queueAndInferenceMs": 1055,
+        "resultCFCacheStatus": "DYNAMIC",
+        "rangeCFCacheStatus": "DYNAMIC"
+      },
+      ".mp3": {
+        "bytes": 162970,
+        "uploadMs": 483,
+        "queueAndInferenceMs": 1007,
+        "resultCFCacheStatus": "DYNAMIC",
+        "rangeCFCacheStatus": "DYNAMIC"
+      }
+    },
+    "keyboardKeys": 88,
+    "webAudioRMS": 0.022194480215721887,
+    "passed": true
+  },
+  "midi": "WAV and MP3 completed CPU inference; downloaded MIDI starts with MThd; other demo user receives 404 for private result",
+  "securityGate": "503 maintenance before opening; connector could not reach 12 host ports on 16 addresses; protected route checks passed; HTTPS 200 after opening",
+  "volumeBeforeAndAfter": "piano-studio-dev_studio_dev_data 2026-12-01T20:31:43+07:00",
+  "kumaPublicHeartbeatUTC": [
+    7,
+    "Development / Quick Tunnel",
+    1,
+    1,
+    "2026-12-02 11:49:40.125",
+    "HTTPS verified: piano-demo-placeholder.invalid"
+  ],
+  "externalChecksVNPT": {
+    "Hanoi": "home and health 200",
+    "Ho Chi Minh City": "home and health 200",
+    "homeMeasurement": "2uaGFLLU2F9hX7g7Y00021bwV",
+    "healthMeasurement": "2oh6L28koUsrn6swZ00021bwV"
+  }
+}

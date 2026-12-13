@@ -1,0 +1,11 @@
+	admin off
+	auto_https off
+	servers {
+		timeouts {
+			read_header 8s
+			read_body 45s
+			write 110s
+			idle 40s
+		}
+		max_header_size 32KB
+	}

@@ -1,0 +1,33 @@
+(dev_routes) {
+	route {
+		header ?Cache-Control "no-store"
+		@bad_host not header Host {$PIANO_TLS_ORIGIN_HOST}
+		respond @bad_host 421
+
+		@bad_method not method GET HEAD POST PATCH DELETE
+		respond @bad_method 405
+
+		@too_large expression `header({'Content-Length': '*'}) && int({http.request.header.Content-Length}) > 67108864`
+		respond @too_large 413
+
+		@allowed path_regexp exposed {$PIANO_TUNNEL_PATHS}
+		handle @allowed {
+			request_body {
+				max_size 67108864
+			}
+			reverse_proxy unix//run/studio/studio.sock {
+				header_up -Forwarded
+				header_up -X-Real-IP
+				header_up -Cf-*
+				header_up -X-Forwarded-*
+				header_up -Upgrade
+				header_up X-Piano-Proxy-Key {$PIANO_TLS_PROXY_KEY}
+				transport http {
+					dial_timeout 3s
+					response_header_timeout 105s
+				}
+			}
+		}
+		respond 404
+	}
+}

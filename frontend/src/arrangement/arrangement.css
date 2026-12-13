@@ -1,0 +1,49 @@
+ .arrange-empty { max-width: 680px; margin: 24px auto 16px; padding: 32px; color: #edebf7 }
+.arrange-empty h1 { margin: 8px 0 }
+.arrange-source-actions { margin: 12px 0 }
+.arr-studio { min-width: 0; color: #edebf7 }
+.arr-studio .library-head { margin: 12px 0 }
+.arr-studio .library-head p { color: #bbb2ce; margin: 3px 0; overflow-wrap: anywhere }
+.arr-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(235px,295px); gap: 14px; align-items: start }
+.arr-edit,.arr-inspect,.arr-finish { padding: 13px; min-width: 0; border: 1px solid #353045; margin: 0 }
+.arr-inspect { display: grid; gap: 9px }
+.arr-finish { margin-top: 14px }
+.arr-inspect h2,.arr-finish h2 { font-size: 1rem; margin: 0 0 5px }
+.arr-studio button,.arr-studio select,.arr-studio input:not([type=checkbox],[type=range]) {
+  border: 1px solid #514760; border-radius: 6px; padding: 6px 9px; background: #211b2b; color: #f6f2ff; min-height: 32px;
+}
+.arr-studio button:hover,.arr-studio button[aria-pressed=true] { background: #573887; border-color: #a881f5 }
+.arr-studio button:focus-visible,.arr-roll:focus-visible { outline: 2px solid #c7aafe; outline-offset: 1px }
+.arr-studio button:disabled { opacity: .45; cursor: default }
+.arr-studio input[type=range],.arr-studio input[type=checkbox] { accent-color: #ad8efa }
+.arr-studio label { font-size: .84rem; color: #ddd2ec; display: grid; gap: 4px; min-width: 0 }
+.arr-studio .arr-check { display: flex; align-items: center; gap: 6px }
+.arr-tools,.arr-fields { display: flex; align-items: end; gap: 7px; flex-wrap: wrap }
+.arr-fields > label { flex: 1 1 50px }
+.arr-fields input { width: 100%; min-width: 0 }
+.arr-fields input[type=checkbox] { width:auto }
+.arr-tools label input[type=number] { width: 65px }
+.arr-tools output { align-self:center; margin-right:auto; font-variant-numeric:tabular-nums }
+.arr-roll { overflow: auto; height: clamp(300px,48vh,535px); margin: 9px 0; border-radius: 7px; border: 1px solid #473958; background: #171222; contain: layout paint; scrollbar-color: #796787 #211a2a }
+.arr-roll-space { position: relative; background: repeating-linear-gradient(to bottom,#272033 0,#272033 1px,#1d1727 1px,#1d1727 17px); user-select: none }
+.arr-roll-space.draw { cursor: crosshair }
+.arr-ruler { position: sticky; top: 0; z-index: 5; background: #332844; border-bottom: 1px solid #655478; font-size: 11px; color: #d9c9ec }
+.arr-ruler span { position: absolute; padding: 4px 5px }
+.arr-key-strip { position: sticky; left: 0; z-index: 4; box-shadow: 1px 0 #655478; pointer-events:none }
+.arr-key-strip div { padding-left: 5px; background: #ddd5e7; color: #281d36; font-size: 10px; font-weight: 600; border-bottom: 1px solid #a398ad }
+.arr-key-strip .black { background: #332942; color: #eae1f2; border-color:#51445d }
+.arr-gridline,.arr-cursor { position: absolute; bottom: 0; width:1px; background:#514461; pointer-events:none }
+.arr-cursor { background:#b194fc; z-index:2 }
+.arr-note { position:absolute; background:#8762ca; color:#fff; border: 1px solid #a686de; border-radius:3px; white-space:nowrap; cursor:grab; overflow:hidden; z-index:3; touch-action:none }
+.arr-note.alternate { background:#4974a4; border-color:#7198c0 }
+.arr-note.selected { background:#bd99ff; border-color:#fff1ff; color:#231536 }
+.arr-note span { font-size:10px; line-height:12px; padding-left:3px; pointer-events:none }
+.arr-note i { position:absolute; right:0; top:0; bottom:0; width: min(7px,30%); cursor:ew-resize }
+.arr-marquee { position:absolute; background:#a67aff30; border:1px solid #c0a2fc; pointer-events:none; z-index:3 }
+.arr-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(136px,1fr)); gap:6px; margin: 8px 0 }
+.arr-stats div { padding:8px; background:#241b31; border-radius:6px; display:grid; gap:3px }
+.arr-stats small,.arr-hint,.ai-limitation { color:#c7bcd7 }
+.arr-hint { font-size:.86rem; margin:6px 0 }
+.ai-limitation { margin: 10px 0; font-size:.9rem }
+@media (max-width: 850px) { .arr-layout { grid-template-columns: minmax(0,1fr) } .arr-inspect { grid-template-columns: repeat(2,minmax(0,1fr)) } .arr-inspect h2 { grid-column:1/-1 } }
+@media (max-width: 440px) { .arr-inspect { grid-template-columns: minmax(0,1fr) } .arr-tools label { max-width:100% } }

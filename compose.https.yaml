@@ -1,0 +1,59 @@
+name: piano-studio-https
+services:
+  studio:
+    environment:
+      PIANO_PROFILE: server-auth-https
+      PIANO_TLS_ORIGIN: https://localhost:${PIANO_TLS_HOST_PORT:-9443}
+      PIANO_TLS_BUNDLE: /run/piano-tls
+      PIANO_AUTH_REGISTER: "0"
+    ports: !reset []
+    volumes:
+      - https_data:/var/lib/piano-studio
+      - https_socket:/var/lib/piano-studio/.proxy
+      - ${PIANO_TLS_BUNDLE_PATH:?provide a private TLS bundle}/proxy.token:/run/piano-tls/proxy.token:ro
+  proxy:
+    image: caddy:2.10.2-alpine@sha256:d8c17a862962def15cde69863a3a463f25a2664942eafd7bdbf050e9c3116b83
+    platform: linux/amd64
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      studio:
+        condition: service_healthy
+    environment:
+      PIANO_CADDY_PORT: "8443"
+      PIANO_CADDY_BIND: 0.0.0.0
+      PIANO_TLS_SOCKET: /run/piano-ipc/studio.sock
+      PIANO_TLS_BUNDLE: /run/piano-tls
+      PIANO_TLS_CERT: /run/piano-tls/localhost.pem
+      PIANO_TLS_CERT_KEY: /run/piano-tls/localhost.key
+      PIANO_CADDY_CONFIG: /etc/caddy/Caddyfile.staging
+    entrypoint: ["/bin/sh", "/run/piano-caddy.sh"]
+    command: []
+    tmpfs:
+      - /config:uid=10001,gid=10001,mode=0700
+      - /data:uid=10001,gid=10001,mode=0700
+    volumes:
+      - https_socket:/run/piano-ipc:ro
+      - ${PIANO_TLS_BUNDLE_PATH:?provide a private TLS bundle}/proxy.token:/run/piano-tls/proxy.token:ro
+      - ${PIANO_TLS_BUNDLE_PATH:?provide a private TLS bundle}/localhost.pem:/run/piano-tls/localhost.pem:ro
+      - ${PIANO_TLS_BUNDLE_PATH:?provide a private TLS bundle}/localhost.key:/run/piano-tls/localhost.key:ro
+      - ./deploy/Caddyfile.staging:/etc/caddy/Caddyfile.staging:ro
+      - ./scripts/caddy_staging.sh:/run/piano-caddy.sh:ro
+    ports:
+      - "127.0.0.1:${PIANO_TLS_HOST_PORT:-9443}:8443"
+    restart: unless-stopped
+    stop_grace_period: 10s
+    cpus: "0.5"
+    mem_limit: 128m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "4m"
+        max-file: "3"
+volumes:
+  https_data:
+  https_socket:

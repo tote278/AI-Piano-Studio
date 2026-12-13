@@ -1,0 +1,8 @@
+{
+	import global.caddy
+}
+import common.caddy
+https://:8443 {
+	tls /run/piano-tls/localhost.pem /run/piano-tls/localhost.key
+	import dev_routes
+}

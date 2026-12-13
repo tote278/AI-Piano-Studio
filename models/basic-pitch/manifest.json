@@ -1,0 +1,13 @@
+{
+  "id": "basic-pitch-icassp-2022",
+  "commit": "fa5997af0a8210982619003269994a1be25eddf3",
+  "license": "Apache-2.0",
+  "source": "https://raw.githubusercontent.com/spotify/basic-pitch/fa5997af0a8210982619003269994a1be25eddf3/basic_pitch/saved_models/icassp_2022/nmp.onnx",
+  "bytes": 230444,
+  "sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "runtime": "onnxruntime==1.20.1",
+  "provider": "CPUExecutionProvider",
+  "pipeline": "bp-onnx-2",
+  "postprocess": "piano-release-1",
+  "wheelBytes": 81869639
+}

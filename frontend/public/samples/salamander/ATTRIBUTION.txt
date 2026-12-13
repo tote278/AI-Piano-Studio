@@ -1,0 +1,27 @@
+Salamander Grand Piano — Alexander Holm
+Instrument: Yamaha C5 acoustic grand piano.
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+https://creativecommons.org/licenses/by/3.0/legalcode
+
+Exact distribution source: Tonejs/audio, salamander directory
+https://github.com/Tonejs/audio/tree/efd8296360f9526e379bfbe5c1698ff54d6a1d34/salamander
+Upstream license/author statement: README in this directory, retained unchanged.
+The README title says V2 and also includes a V3 changelog; this distribution is
+identified by the above commit, rather than claiming a particular original SFZ version.
+
+AI Piano Studio includes 30 existing MP3 files, A0 through C8 in minor thirds.
+Total MP3 size: 2,012,677 bytes (1.919 MiB).
+Files are copied byte-for-byte. No local trimming, cutting, normalization,
+resampling or re-encoding was performed. Tonejs/audio supplies these MP3s;
+its README does not document the precise MP3 encoder or original velocity layer.
+manifest.json records each exact download URL, size and SHA-256 digest.
+Developer reproduction: python scripts/fetch_samples.py
+
+At playback only, neighboring pitches use playbackRate = 2^((midi-root)/12),
+within one semitone. Simulated velocity changes gain, not the recorded timbre.
+The engine adds a short attack envelope and a release envelope; it does not
+redistribute modified recordings. Original finite sample decay is retained.
+This compact subset does not include all 16 original velocity layers, separate
+hammer/pedal noises or sympathetic resonance samples. No author endorsement
+of AI Piano Studio is implied.
